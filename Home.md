@@ -47,10 +47,6 @@ Refer to [http://wiki.ros.org/UnitTesting](http://wiki.ros.org/UnitTesting).
 
 ## Package Organization
 
-http://wiki.ros.org/Metapackages
-
-http://answers.ros.org/question/9133/packages-vs-nodes/
-
 - The overhead of a ROS package is not large. Define separate packages wherever they make sense. Often, code can be useful in contexts other than those for which it was built.
 - Avoid combining nodes that pull in mutually unneeded dependencies and are often used separately (to eliminate unnecessary build overhead).
 - The package dependency graph must be acyclic, i.e. no package may depend on another that directly or indirectly depends on it.
