@@ -281,6 +281,8 @@ Do not require a specific startup order for nodes. Use `waitForService`, `waitFo
 
 Refer to [Roslaunch tips for large projects](http://wiki.ros.org/roslaunch/Tutorials/Roslaunch%20tips%20for%20larger%20projects).
 
+	<include file="$(find package_name)/launch/another.launch"/>
+
 ## Printing Messages/Logging
 
 - Use rosconsole utilities for logging(`ROS_INFO`,`ROS_DEBUG`, …).
