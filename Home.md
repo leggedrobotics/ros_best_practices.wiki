@@ -119,6 +119,8 @@ Use this file/folder structure for a general ROS package:
 	|— launch
 		|— node1_name.launch
 		|— node2_name.launch
+	|— rviz
+		|— package_name.rviz
 	|— scripts
 		|— my_script.py
 	|— src
