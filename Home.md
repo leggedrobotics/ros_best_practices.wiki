@@ -239,8 +239,8 @@ In general (preferred), organize the parameters in YAML-files and load them via 
 
 	<launch>
  		<node pkg=“my_package” type=“my_node” name=“my_name” output="screen">
-			<rosparam command="load" file="$(find my_package)/parameters/robots/starleth.yaml" />
-    		<rosparam command="load" file="$(find my_package)/parameters/sensors/default.yaml" />
+			<rosparam command="load" file="$(find my_package)/config/robots/starleth.yaml" />
+    		<rosparam command="load" file="$(find my_package)/config/sensors/default.yaml" />
  		</node>
 	</launch>
 
