@@ -211,7 +211,15 @@ instead of
 
 	camera_left_name: left_camera
 
-etc. This protects parameter names from colliding and allows parameters to be access individually or as a tree.
+etc. This protects parameter names from colliding and allows parameters to be access individually or as a tree. In a YAML-file, the structure would be
+
+	camera:
+		left:
+			name: left_camera
+			exposure: 1
+		right:
+			name: right_camera
+			exposure: 1.1
 
 References:
 
