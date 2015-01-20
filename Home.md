@@ -111,6 +111,7 @@ References:
 	- Document what the node does,
 	- Document topics, services and actions that are required and provided,
 	- Document ROS parameters and their default values,
+	A template for the `README.md` is provided [here](https://github.com/ethz-asl/ros_best_practices/blob/master/ros_package_template/README.md)
 - Provide launch files,
 - Provide a rosinstall file.
 
