@@ -87,6 +87,17 @@ Copied from [ROS Best Practices: Lorenz Mösenlechner, Technische Universität M
 - Messages, services and actions are named in camel case: `geometry_msgs/PoseStamped`.
 - Do not use the word “action” in an action definition: `Foo.action`, not `FooAction.action`.
 
+## Custom ROS Message and Services
+
+- *Use standard data types whenever possible* (try to prevent `.msg` proliferation)! For example, instead of creating a custom `EstimatorUpdateTime.msg`, use the [`std_msgs/Time.msg`](http://docs.ros.org/api/std_msgs/html/msg/Time.html) definition. Another example is an empty service call `TriggerComputation.msg`, use [`std_srvs/Time.msg`](http://docs.ros.org/api/std_srvs/html/srv/Empty.html) insteadgion!*. For example, instead of creating two  definitions `LoadMapFromFile.srv` and `SaveMapToFile.srv` with the same content
+
+	string filePath
+	---
+
+define one type 'ProcessFile.srv' which can be used from both services, `~/load_map` and ` `~/save_map`, respectively.
+- Complex messages are built through composition.
+- Try to avoid building messages that tend to not get completely filled out.
+
 ## Documentation
 
 - Create a short README.md/Wiki for each package:
@@ -96,11 +107,6 @@ Copied from [ROS Best Practices: Lorenz Mösenlechner, Technische Universität M
 - Provide launch files,
 - Provide a rosinstall file.
 
-## Custom ROS Message and Services
-
-- Use standard data types whenever possible (Try to prevent `.msg` proliferation).
-- Complex messages are built through composition.
-- Try to avoid building messages that tend to not get completely filled out 
 
 ## File/Folder Structure for Packages
 
