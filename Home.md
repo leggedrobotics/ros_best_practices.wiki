@@ -89,7 +89,8 @@ Copied from [ROS Best Practices: Lorenz Mösenlechner, Technische Universität M
 
 ## Custom ROS Message and Services
 
-- *Use standard data types whenever possible* (try to prevent `.msg` proliferation)! For example, instead of creating a custom `EstimatorUpdateTime.msg`, use the [`std_msgs/Time.msg`](http://docs.ros.org/api/std_msgs/html/msg/Time.html) definition. Another example is an empty service call `TriggerComputation.msg`, use [`std_srvs/Time.msg`](http://docs.ros.org/api/std_srvs/html/srv/Empty.html) insteadgion!*. For example, instead of creating two  definitions `LoadMapFromFile.srv` and `SaveMapToFile.srv` with the same content
+- *Use standard data types whenever possible* (try to prevent `.msg` proliferation)! For example, instead of creating a custom `EstimatorUpdateTime.msg`, use the [`std_msgs/Time.msg`](http://docs.ros.org/api/std_msgs/html/msg/Time.html) definition. Another example is an empty service call `TriggerComputation.msg`, use [`std_srvs/Empty.srv`] (http://docs.ros.org/api/std_srvs/html/srv/Empty.html) instead.
+- *Do not define a new msg/srv/action definition for each topic/service/action!*. For example, instead of creating two  definitions `LoadMapFromFile.srv` and `SaveMapToFile.srv` with the same content
 
 	string filePath
 	---
