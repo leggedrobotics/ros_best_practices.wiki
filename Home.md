@@ -90,14 +90,20 @@ Copied from [ROS Best Practices: Lorenz Mösenlechner, Technische Universität M
 ## Custom ROS Message and Services
 
 - **Use standard data types whenever possible (try to prevent `.msg` proliferation)!** For example, instead of creating a custom `EstimatorUpdateTime.msg`, use the [`std_msgs/Time.msg`](http://docs.ros.org/api/std_msgs/html/msg/Time.html) definition. Another example is an empty service call `TriggerComputation.msg`, use [`std_srvs/Empty.srv`] (http://docs.ros.org/api/std_srvs/html/srv/Empty.html) instead.
-- **Do not define a new msg/srv/action definition for each topic/service/action!**. For example, instead of creating two  definitions `LoadMapFromFile.srv` and `SaveMapToFile.srv` with the same content
+- **Do not define a new msg/srv/action definition for each topic/service/action!** For example, instead of creating two  definitions `LoadMapFromFile.srv` and `SaveMapToFile.srv` with the same content
 
 		string filePath
 		---
 
 	define one type 'ProcessFile.srv' which can be used from both services, `~/load_map` and `~/save_map`, respectively.
-- Complex messages are built through composition.
+- Complex messages are built through composition (e.g. [`geometry_msgs/PoseWithCovarianceStamped`](http://docs.ros.org/api/geometry_msgs/html/msg/PoseWithCovarianceStamped.html)).
 - Try to avoid building messages that tend to not get completely filled out.
+
+References:
+
+- [std_msgs](http://wiki.ros.org/std_msgs)
+- [common_msgs](http://wiki.ros.org/common_msgs)
+
 
 ## Documentation
 
