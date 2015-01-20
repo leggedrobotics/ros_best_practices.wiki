@@ -95,7 +95,7 @@ Copied from [ROS Best Practices: Lorenz Mösenlechner, Technische Universität M
 		string filePath
 		---
 
-define one type 'ProcessFile.srv' which can be used from both services, `~/load_map` and `~/save_map`, respectively.
+	define one type 'ProcessFile.srv' which can be used from both services, `~/load_map` and `~/save_map`, respectively.
 - Complex messages are built through composition.
 - Try to avoid building messages that tend to not get completely filled out.
 
