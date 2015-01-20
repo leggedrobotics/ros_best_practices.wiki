@@ -151,7 +151,9 @@ Use this file/folder structure for a general ROS package:
 	
 For ROS message and service definitions use:
 
-	package_name_msg
+	package_name_msgs
+	|— action
+		|— MyAction.action
 	|— msg
 		|— MyMessage.msg
 	|— srv
