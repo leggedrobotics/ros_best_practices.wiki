@@ -79,12 +79,13 @@ Choose the name carefully:
 
 ## Naming Conventions for Packages, Nodes, Topics, Services, TF etc.
 
-Copied from [ROS Best Practices: Lorenz Mösenlechner, Technische Universität München, July 2012](http://robohow.eu/_media/meetings/first-integration-workshop/ros-best-practices.pdf):
+Adapted from [ROS Best Practices: Lorenz Mösenlechner, Technische Universität München, July 2012](http://robohow.eu/_media/meetings/first-integration-workshop/ros-best-practices.pdf):
 
 - Package names are lower case.
 - Packages must not contain dashes (“-“), only underscores (“_”).
 - Nodes, topics, services, actions, parameters are all lower case with underscores as separator.
 - Messages, services and actions are named in camel case: `geometry_msgs/PoseStamped`.
+- Names in a message/service/action definition are all lower case with underscores as separator: `geometry_msgs/Pose end_effector`.
 - Do not use the word “action” in an action definition: `Foo.action`, not `FooAction.action`.
 
 ## Custom ROS Message and Services
@@ -92,7 +93,7 @@ Copied from [ROS Best Practices: Lorenz Mösenlechner, Technische Universität M
 - **Use standard data types whenever possible (try to prevent `.msg` proliferation)!** For example, instead of creating a custom `EstimatorUpdateTime.msg`, use the [`std_msgs/Time.msg`](http://docs.ros.org/api/std_msgs/html/msg/Time.html) definition. Another example is an empty service call `TriggerComputation.msg`, use [`std_srvs/Empty.srv`] (http://docs.ros.org/api/std_srvs/html/srv/Empty.html) instead.
 - **Do not define a new msg/srv/action definition for each topic/service/action!** For example, instead of creating two  definitions `LoadMapFromFile.srv` and `SaveMapToFile.srv` with the same content
 
-		string filePath
+		string file_path
 		---
 
 	define one type 'ProcessFile.srv' which can be used from both services, `~/load_map` and `~/save_map`, respectively.
