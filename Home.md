@@ -298,6 +298,8 @@ Keep your dependencies clean:
 - Specify all dependencies,
 - Do not use implicit dependencies.
 
+**If multiple runs of `catkin_make` are required for your workspace to be build something is fishy!**
+
 ## Startup Order
 
 Do not require a specific startup order for nodes. Use `waitForService`, `waitForTransform`, `waitForServer`, …
