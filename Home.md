@@ -52,7 +52,7 @@ Refer to [http://wiki.ros.org/UnitTesting](http://wiki.ros.org/UnitTesting).
 - The package dependency graph must be acyclic, i.e. no package may depend on another that directly or indirectly depends on it.
 - If programs with similar dependencies are generally used together, consider combining them into a single package.
 - If some nodes have common dependencies on shared code that you do not wish to export publicly, they can be combined internally within a single package.
-- **Create separate packages that contain only messages, services and actions (separation of interface and implementation).**
+- **Create separate packages that contain only messages, services and actions (separation of interface and implementation).** Examples for separate message packages are the [ros/common_msgs](https://github.com/ros/common_msgs) packages.
 - Group packages in stacks.
 
 Sources:
