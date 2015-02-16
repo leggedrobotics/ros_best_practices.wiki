@@ -298,7 +298,7 @@ Keep your dependencies clean:
 - Specify all dependencies,
 - Do not use implicit dependencies.
 
-**If multiple runs of `catkin_make` are required for your workspace to be build something is fishy!**
+**If multiple runs of `catkin_make` are required for your workspace to be built something is fishy!**
 
 ## Startup Order
 
