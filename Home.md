@@ -66,7 +66,7 @@ References:
 
 ## Package Naming
 
-Refer to [Naming ROS Resources](http://wiki.ros.org/ROS/Patterns/Conventions).
+Refer to [Naming ROS Resources](http://wiki.ros.org/ROS/Patterns/Conventions) and [REP-144: ROS Package Naming](https://github.com/ros-infrastructure/rep/blob/master/rep-0144.rst) (draft).
 
 Choose the name carefully:
 
