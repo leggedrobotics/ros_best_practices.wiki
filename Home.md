@@ -204,6 +204,39 @@ or with rosrun
 
 This way you can run multiple instances of the same node without collision.
 
+### Topic Subscriber Names
+No global names. This is because they do not resolve properly when you push nodes into namespaces, and does not allow you to run more than one of your node at a time properly. Or use multiple robots on the same master. Basically just creates a world of problems.
+
+**Good**: `odometry`, `binary_map`, `cam0/camera_info`  
+**Bad**: `/odometry`, `/binary_map`, `/helicopter/cam0/camera_info`
+
+If you want to use a namespace, prefer to actually namespace the node handle on which the publisher is created.
+
+### Node Handles
+There are 4 main types of node handles:
+
+1. Default (public) node handle - `nh_ = ros::NodeHandle();`
+1. Private node handle - `nh_private_ = ros::NodeHandle("~");`
+1. Namespaced node handle - `nh_aslam_ = ros::NodeHandle("aslam");`
+1. Global node handle - `nh_global_ = ros::NodeHandle("/");` - you probably shouldn't use this ever.
+
+Generally you will only use the first 2 - you could also use the namespaced node handle for separating out publishers for nodes that have many.
+
+To explain what these do and how they should be used, let's assume your ROS node is named `ros_node`, in namespace `blah`, and you are trying to look up the name `topic`. Here is what they will resolve to using all 4 nodehandles:
+
+1. `/blah/topic`
+1. `/blah/ros_node/topic`
+1. `/blah/aslam/topic`
+1. `/topic`
+
+If, instead, your try to resolve `/topic`, this will skip the namespace of the node and resolve to `/topic`.
+
+### When to use which Node Handle
+These are just general guidelines, but when possible, prefer to use the following in each case:
+* **Subscribers** - usually public node handles.
+* **Publishers** - usually private node handles for most output/visualization, occasionally necessary to use public for globally-used data (i.e., `/odom` topic).
+* **Parameters** - almost always private node handle.
+
 ## Topic Naming
 
 Topics should be named in the context of the node. Very simple and clear names are preferred for a easy to understand “ROS API”. Topic names not cause collision as long as they are published within the namespace of the node (see *Namespace for Topics and Parameters*).
