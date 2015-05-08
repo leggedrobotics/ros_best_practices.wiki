@@ -353,3 +353,52 @@ References:
 Use `ros::Time`, `ros::Duration`, and `ros::Rate` instead of  system time. 
 
 [ROS]: http://www.ros.org
+
+## Converting between ROS Messages and Other Types
+### Eigen
+To to/from messages, use **[eigen_conversions](http://wiki.ros.org/eigen_conversions)** (or [minkindr_conversions](https://github.com/ethz-asl/minkindr_ros) below).
+
+* [ROS Documentation](http://docs.ros.org/indigo/api/eigen_conversions/html/namespacetf.html)
+
+Example:
+```C++
+Eigen::Vector3d my_super_cool_vector(1.0, 2.0, 3.0);
+geometry_msgs::Point point_msg;
+tf::pointEigenToMsg(my_super_cool_vector, point_msg);
+super_cool_publisher_.publish(point_msg);
+```
+
+To go to/from TF, use **[tf_conversions](http://wiki.ros.org/tf_conversions)** (or also [minkindr_conversions](https://github.com/ethz-asl/minkindr_ros) below).
+
+* [ROS Documentation](http://docs.ros.org/indigo/api/tf_conversions/html/c++/tf__eigen_8h.html)
+
+Example:
+```C++
+Eigen::Vector3d my_super_cool_vector(1.0, 2.0, 3.0);
+tf::Vector3 my_super_cool_vector_tf;
+tf::vectorEigenToTF(my_super_cool_vector, my_super_cool_vector_tf);
+tf::Transform transform;
+transform.setOrigin(my_super_cool_vector_tf);
+transform_broadcaster_.sendTransform(
+    tf::StampedTransform(transform, ros::Time::now(), "map", "world"));
+```
+
+### openCV Image
+Please use **[cv_bridge](http://wiki.ros.org/cv_bridge)**. This allows very easy conversions to/from ROS messages.
+
+* [ROS Tutorial](http://wiki.ros.org/cv_bridge/Tutorials/UsingCvBridgeToConvertBetweenROSImagesAndOpenCVImages)
+* [ROS Documentation](http://docs.ros.org/indigo/api/cv_bridge/html/c++/classcv__bridge_1_1CvImage.html)
+
+Example:
+```C++
+const stereo_msgs::DisparityImageConstPtr& msg;  // We got this from a subscription callback.
+cv::Mat output_image;
+cv_bridge::CvImageConstPtr cv_img_ptr = cv_bridge::toCvShare(msg->image, msg);
+// This is a shallow copy.
+output_image = cv_img_ptr->image;
+
+cv_bridge::CvImage image_cv_bridge;
+image_cv_bridge.header.frame_id = "map";
+image_cv_bridge.image = output_image;
+publisher_.publish(image_cv_bridge.toImageMsg());
+```
