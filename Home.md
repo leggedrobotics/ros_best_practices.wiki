@@ -57,7 +57,7 @@ Refer to [http://wiki.ros.org/UnitTesting](http://wiki.ros.org/UnitTesting).
 
 Sources:
 
-- [When should I split my code into multiple packages, and what's a good way to split it?](http://answers.ros.org/question/11835/when-should-i-split-my-code-into-multiple-packages-and-whats-a-good-way-to-split-it/)
+- [When should I split my code into multiple packages, and what’s a good way to split it?](http://answers.ros.org/question/11835/when-should-i-split-my-code-into-multiple-packages-and-whats-a-good-way-to-split-it/)
 - [Packages vs nodes](http://answers.ros.org/question/9133/packages-vs-nodes/)
 
 References:
@@ -82,7 +82,7 @@ Choose the name carefully:
 Adapted from [ROS Best Practices: Lorenz Mösenlechner, Technische Universität München, July 2012](http://robohow.eu/_media/meetings/first-integration-workshop/ros-best-practices.pdf):
 
 - Package names are lower case.
-- Packages must not contain dashes (“-“), only underscores (“_”).
+- Packages must not contain dashes (“-”), only underscores (“_”).
 - Nodes, topics, services, actions, parameters are all lower case with underscores as separator.
 - Messages, services and actions are named in camel case: `geometry_msgs/PoseStamped`.
 - Names in a message/service/action definition are all lower case with underscores as separator: `geometry_msgs/Pose end_effector`.
@@ -94,9 +94,9 @@ Adapted from [ROS Best Practices: Lorenz Mösenlechner, Technische Universität 
 - **Do not define a new msg/srv/action definition for each topic/service/action!** For example, instead of creating two  definitions `LoadMapFromFile.srv` and `SaveMapToFile.srv` with the same content
 
 		string file_path
-		---
+		—
 
-	define one type 'ProcessFile.srv' which can be used from both services, `~/load_map` and `~/save_map`, respectively.
+	define one type ‘ProcessFile.srv’ which can be used from both services, `~/load_map` and `~/save_map`, respectively.
 - Complex messages are built through composition (e.g. [`geometry_msgs/PoseWithCovarianceStamped`](http://docs.ros.org/api/geometry_msgs/html/msg/PoseWithCovarianceStamped.html)).
 - Try to avoid building messages that tend to not get completely filled out.
 
@@ -115,7 +115,6 @@ References:
 	A template for the `README.md` is provided [here](https://github.com/ethz-asl/ros_best_practices/blob/master/ros_package_template/README.md)
 - Provide launch files,
 - Provide a rosinstall file.
-
 
 ## File/Folder Structure for Packages
 
@@ -182,60 +181,36 @@ Summary:
 
 Refer to [http://wiki.ros.org/ROS/Patterns/Communication](http://wiki.ros.org/ROS/Patterns/Communication#Publishing_Spatial_.2BAC8_Geometric_Data).
 
-## Namespace for Topics and Parameters
+## Node Handles
+There are four main types of node handles:
 
-Never use global names. Define published topics and parameters relative to the nodes namespace. This helps for overview and avoids collisions. A good approach is to setup the node handle with a `~` (tilde) like this
+1. **Default (public) node handle: `nh_ = ros::NodeHandle();`**
+2. **Private node handle: `nh_private_ = ros::NodeHandle(“~”);`**
+3. Namespaced node handle: `nh_aslam_ = ros::NodeHandle(“aslam”);`
+4. Global node handle: `nh_global_ = ros::NodeHandle(“/“);` (You probably shouldn’t use this ever.)
 
-	ros::NodeHandle nodeHandle("~");
+Generally you will only use the first 2 -- you could also use the namespaced node handle for separating out publishers for nodes that have many.
 
-where the tilde refers to the current node’s namespace. This will result in:
-
-	/my_node/foo
-
-In a launch-file, this corresponds to the `name` parameter:
-
-	<launch>
-		<node pkg=“my_package” type=“my_node” name=“my_name” output="screen" />
-	</launch>
-
-or with rosrun 
-
-	rosrun my_package my_node __name:=my_name
-
-This way you can run multiple instances of the same node without collision.
-
-### Topic Subscriber Names
-No global names. This is because they do not resolve properly when you push nodes into namespaces, and does not allow you to run more than one of your node at a time properly. Or use multiple robots on the same master. Basically just creates a world of problems.
-
-**Good**: `odometry`, `binary_map`, `cam0/camera_info`  
-**Bad**: `/odometry`, `/binary_map`, `/helicopter/cam0/camera_info`
-
-If you want to use a namespace, prefer to actually namespace the node handle on which the publisher is created.
-
-### Node Handles
-There are 4 main types of node handles:
-
-1. Default (public) node handle - `nh_ = ros::NodeHandle();`
-1. Private node handle - `nh_private_ = ros::NodeHandle("~");`
-1. Namespaced node handle - `nh_aslam_ = ros::NodeHandle("aslam");`
-1. Global node handle - `nh_global_ = ros::NodeHandle("/");` - you probably shouldn't use this ever.
-
-Generally you will only use the first 2 - you could also use the namespaced node handle for separating out publishers for nodes that have many.
-
-To explain what these do and how they should be used, let's assume your ROS node is named `ros_node`, in namespace `blah`, and you are trying to look up the name `topic`. Here is what they will resolve to using all 4 nodehandles:
+To explain what these do and how they should be used, let’s assume your ROS node is named `ros_node`, in namespace `blah`, and you are trying to look up the name `topic`. Here is what they will resolve to using all 4 node handles:
 
 1. `/blah/topic`
-1. `/blah/ros_node/topic`
-1. `/blah/aslam/topic`
-1. `/topic`
+2. `/blah/ros_node/topic`
+3. `/blah/aslam/topic`
+4. `/topic`
 
 If, instead, your try to resolve `/topic`, this will skip the namespace of the node and resolve to `/topic`.
 
-### When to use which Node Handle
+## When to Use Which Node Handle
 These are just general guidelines, but when possible, prefer to use the following in each case:
+
 * **Subscribers** - usually public node handles.
 * **Publishers** - usually private node handles for most output/visualization, occasionally necessary to use public for globally-used data (i.e., `/odom` topic).
 * **Parameters** - almost always private node handle.
+
+**Never use global names.** This is because they do not resolve properly when you push nodes into namespaces, and does not allow you to run more than one of your node at a time properly. Or use multiple robots on the same master. Define published topics and parameters relative to the nodes namespace:
+
+**Good**: `odometry`, `grid_map`, `cam0/camera_info`  
+**Bad**: `/odometry`, `/grid_map`, `/helicopter/cam0/camera_info`
 
 ## Topic Naming
 
@@ -280,17 +255,17 @@ References:
 If your node has only one or two parameters, you can set them in a launch file with the `<param>` tag:
 
 	<launch>
-		<node pkg=“my_package” type=“my_node” name=“my_name” output="screen">
-			<param name=“my_parameter” value="10" />
+		<node pkg=“my_package” type=“my_node” name=“my_name” output=“screen”>
+			<param name=“my_parameter” value=“10” />
 		</node>
 	</launch>
 
 In general (preferred), organize the parameters in YAML-files and load them via the `rosparam`-tag:
 
 	<launch>
- 		<node pkg=“my_package” type=“my_node” name=“my_name” output="screen">
-			<rosparam command="load" file="$(find my_package)/config/robots/starleth.yaml" />
-    		<rosparam command="load" file="$(find my_package)/config/sensors/default.yaml" />
+ 		<node pkg=“my_package” type=“my_node” name=“my_name” output=“screen”>
+			<rosparam command=“load” file=“$(find my_package)/config/robots/starleth.yaml” />
+    		<rosparam command=“load” file=“$(find my_package)/config/sensors/default.yaml” />
  		</node>
 	</launch>
 
@@ -341,7 +316,7 @@ Do not require a specific startup order for nodes. Use `waitForService`, `waitFo
 
 Refer to [Roslaunch tips for large projects](http://wiki.ros.org/roslaunch/Tutorials/Roslaunch%20tips%20for%20larger%20projects).
 
-	<include file="$(find package_name)/launch/another.launch"/>
+	<include file=“$(find package_name)/launch/another.launch”/>
 
 ## Printing Messages/Logging
 
@@ -361,77 +336,82 @@ To avoid computational overhead for topics which no nodes are subscribed to, che
 
 ## ROS Bag Files
 
-- Recording of a bag:
+* Recording of a bag:
 
-		rosbag record <topic> <topic> ... 
+		rosbag record <topic> <topic> … 
 
-- Play a bag:
+* Play a bag:
 
 		rosbag play foo.bag 
 
-- Play a bag using recorded time (important when stamped data and TF was recorded):
+* Play a bag using recorded time (important when stamped data and TF was recorded):
 
-		rosbag play --clock foo.bag
+		rosbag play —clock foo.bag
 
-	Note: The `/use_sim_time` parameter must be set to true before the node is initialized (`rosbag play --clock …` sets it for you).
+	Note: The `/use_sim_time` parameter must be set to true before the node is initialized (`rosbag play —clock …` sets it for you).
 
 		rosparam set use_sim_time true
 
 References:
 
-- [Clock](http://wiki.ros.org/Clock)
+* [Clock](http://wiki.ros.org/Clock)
 
 ## Time
 
-Use `ros::Time`, `ros::Duration`, and `ros::Rate` instead of  system time. 
+Use `ros::Time`, `ros::Duration`, and `ros::Rate` instead of  system time.
 
-[ROS]: http://www.ros.org
+## Converting Between ROS Messages and Other Types
 
-## Converting between ROS Messages and Other Types
 ### Eigen
-To to/from messages, use **[eigen_conversions](http://wiki.ros.org/eigen_conversions)** (or [minkindr_conversions](https://github.com/ethz-asl/minkindr_ros) below).
 
-* [ROS Documentation](http://docs.ros.org/indigo/api/eigen_conversions/html/namespacetf.html)
-
-Example:
-```C++
-Eigen::Vector3d my_super_cool_vector(1.0, 2.0, 3.0);
-geometry_msgs::Point point_msg;
-tf::pointEigenToMsg(my_super_cool_vector, point_msg);
-super_cool_publisher_.publish(point_msg);
-```
-
-To go to/from TF, use **[tf_conversions](http://wiki.ros.org/tf_conversions)** (or also [minkindr_conversions](https://github.com/ethz-asl/minkindr_ros) below).
-
-* [ROS Documentation](http://docs.ros.org/indigo/api/tf_conversions/html/c++/tf__eigen_8h.html)
+To convert to/from messages, use **[eigen_conversions](http://wiki.ros.org/eigen_conversions)** (or [kindr-](https://github.com/ethz-asl/kindr/tree/master/include/kindr/thirdparty/ros) or [minkindr-conversions](https://github.com/ethz-asl/minkindr_ros)).
 
 Example:
-```C++
-Eigen::Vector3d my_super_cool_vector(1.0, 2.0, 3.0);
-tf::Vector3 my_super_cool_vector_tf;
-tf::vectorEigenToTF(my_super_cool_vector, my_super_cool_vector_tf);
-tf::Transform transform;
-transform.setOrigin(my_super_cool_vector_tf);
-transform_broadcaster_.sendTransform(
-    tf::StampedTransform(transform, ros::Time::now(), "map", "world"));
-```
 
-### openCV Image
-Please use **[cv_bridge](http://wiki.ros.org/cv_bridge)**. This allows very easy conversions to/from ROS messages.
+	Eigen::Vector3d my_super_cool_vector(1.0, 2.0, 3.0);
+	geometry_msgs::Point point_msg;
+	tf::pointEigenToMsg(my_super_cool_vector, point_msg);
+	super_cool_publisher_.publish(point_msg);
+
+To go to/from TF, use **[tf_conversions](http://wiki.ros.org/tf_conversions)** (or also [kindr-](https://github.com/ethz-asl/kindr/tree/master/include/kindr/thirdparty/ros) or [minkindr-conversions](https://github.com/ethz-asl/minkindr_ros)).
+
+Example:
+
+	Eigen::Vector3d my_super_cool_vector(1.0, 2.0, 3.0);
+	tf::Vector3 my_super_cool_vector_tf;
+	tf::vectorEigenToTF(my_super_cool_vector, my_super_cool_vector_tf);
+	tf::Transform transform;
+	transform.setOrigin(my_super_cool_vector_tf);
+	transform_broadcaster_.sendTransform(
+		tf::StampedTransform(transform, ros::Time::now(), “map”, “world”));
+
+References:
+
+* [Eigen Conversions](http://docs.ros.org/indigo/api/eigen_conversions/html/namespacetf.html)
+* [TF Conversions](http://docs.ros.org/indigo/api/tf_conversions/html/c++/tf__eigen_8h.html)
+
+### OpenCV Image
+
+Use the **[cv_bridge](http://wiki.ros.org/cv_bridge)**. This allows very easy conversions to/from ROS messages.
+
+
+Example:
+
+	const stereo_msgs::DisparityImageConstPtr& msg;  // We got this from a subscription callback.
+	cv::Mat output_image;
+	cv_bridge::CvImageConstPtr cv_img_ptr = cv_bridge::toCvShare(msg->image, msg);
+	// This is a shallow copy.
+	output_image = cv_img_ptr->image;
+
+	cv_bridge::CvImage image_cv_bridge;
+	image_cv_bridge.header.frame_id = “map”;
+	image_cv_bridge.image = output_image;
+	publisher_.publish(image_cv_bridge.toImageMsg());
+
+References:
 
 * [ROS Tutorial](http://wiki.ros.org/cv_bridge/Tutorials/UsingCvBridgeToConvertBetweenROSImagesAndOpenCVImages)
-* [ROS Documentation](http://docs.ros.org/indigo/api/cv_bridge/html/c++/classcv__bridge_1_1CvImage.html)
+* [cv_bridge Documentation](http://docs.ros.org/indigo/api/cv_bridge/html/c++/classcv__bridge_1_1CvImage.html)
 
-Example:
-```C++
-const stereo_msgs::DisparityImageConstPtr& msg;  // We got this from a subscription callback.
-cv::Mat output_image;
-cv_bridge::CvImageConstPtr cv_img_ptr = cv_bridge::toCvShare(msg->image, msg);
-// This is a shallow copy.
-output_image = cv_img_ptr->image;
 
-cv_bridge::CvImage image_cv_bridge;
-image_cv_bridge.header.frame_id = "map";
-image_cv_bridge.image = output_image;
-publisher_.publish(image_cv_bridge.toImageMsg());
-```
+[ROS]: http://www.ros.org
