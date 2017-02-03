@@ -255,17 +255,17 @@ References:
 If your node has only one or two parameters, you can set them in a launch file with the `<param>` tag:
 
 	<launch>
-		<node pkg=“my_package” type=“my_node” name=“my_name” output=“screen”>
-			<param name=“my_parameter” value=“10” />
+		<node pkg="my_package" type="my_node" name="my_name" output="screen">
+			<param name="my_parameter" value="10" />
 		</node>
 	</launch>
 
 In general (preferred), organize the parameters in YAML-files and load them via the `rosparam`-tag:
 
 	<launch>
- 		<node pkg=“my_package” type=“my_node” name=“my_name” output=“screen”>
-			<rosparam command=“load” file=“$(find my_package)/config/robots/starleth.yaml” />
-    		<rosparam command=“load” file=“$(find my_package)/config/sensors/default.yaml” />
+ 		<node pkg="my_package" type="my_node" name="my_name" output="screen">
+			<rosparam command="load" file="$(find my_package)/config/robots/starleth.yaml" />
+    		<rosparam command="load" file="$(find my_package)/config/sensors/default.yaml" />
  		</node>
 	</launch>
 
