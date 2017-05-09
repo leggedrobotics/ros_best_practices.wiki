@@ -346,9 +346,9 @@ To avoid computational overhead for topics which no nodes are subscribed to, che
 
 * Play a bag using recorded time (important when stamped data and TF was recorded):
 
-		rosbag play —clock foo.bag
+		rosbag play --clock foo.bag
 
-	Note: The `/use_sim_time` parameter must be set to true before the node is initialized (`rosbag play —clock …` sets it for you).
+	Note: The `/use_sim_time` parameter must be set to true before the node is initialized.
 
 		rosparam set use_sim_time true
 
