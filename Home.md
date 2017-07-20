@@ -306,7 +306,7 @@ Keep your dependencies clean:
 - Specify all dependencies,
 - Do not use implicit dependencies.
 
-**If multiple runs of `catkin_make` are required for your workspace to be built something is fishy!**
+**If multiple runs of `catkin_make` are required for your workspace to be built, something is fishy!**
 
 ## Startup Order
 
@@ -394,7 +394,6 @@ References:
 
 Use the **[cv_bridge](http://wiki.ros.org/cv_bridge)**. This allows very easy conversions to/from ROS messages.
 
-
 Example:
 
 	const stereo_msgs::DisparityImageConstPtr& msg;  // We got this from a subscription callback.
@@ -412,6 +411,34 @@ References:
 
 * [ROS Tutorial](http://wiki.ros.org/cv_bridge/Tutorials/UsingCvBridgeToConvertBetweenROSImagesAndOpenCVImages)
 * [cv_bridge Documentation](http://docs.ros.org/indigo/api/cv_bridge/html/c++/classcv__bridge_1_1CvImage.html)
+
+## Catkin Build Flags
+
+These are some useful CMake flags for catkin. To use them with [catkin_tools](http://catkin-tools.readthedocs.io/en/latest/verbs/catkin_config.html), add them as arguments with
+
+	catkin config [list of your flags]
+
+So for example
+
+	catkin config -DCMAKE_BUILD_TYPE=Release -DCMAKE_CXX_COMPILER_ARG1=-std=c++11
+
+Useful catkin build flags:
+
+* Build in C++ release mode
+
+		-DCMAKE_BUILD_TYPE=Release
+
+* Build with C++11
+
+		-DCMAKE_CXX_COMPILER_ARG1=-std=c++11
+
+* Build Eclipse projects
+
+		-G"Eclipse CDT4 - Unix Makefiles"
+
+* Build Eclipse projects with C++11 indexing
+
+		-G"Eclipse CDT4 - Unix Makefiles" -D__GXX_EXPERIMENTAL_CXX0X__=1 -D__cplusplus=201103L
 
 
 [ROS]: http://www.ros.org
