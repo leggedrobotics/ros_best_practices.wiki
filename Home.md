@@ -10,7 +10,7 @@ Official ROS documentation:
 
 Other References:
 
-* [Programming for Robotics - Introduction to ROS: Péter Fankhauser, ETH Zürich, March 2017](https://www.researchgate.net/publication/314101187_Programming_for_Robotics_-_Introduction_to_ROS)
+* [Programming for Robotics - Introduction to ROS: Péter Fankhauser, ETH Zürich, March 2017](https://www.researchgate.net/publication/314101187_Programming_for_Robotics_-_Introduction_to_ROS),
 * [ROS Best Practices: Lorenz Mösenlechner, Technische Universität München, July 2012](http://robohow.eu/_media/meetings/first-integration-workshop/ros-best-practices.pdf),
 * [ROS Best Practices: Tully Foote, Open Source Robotics Foundation, October 2014](http://nerve.uml.edu/ros-2014/ROS%20Best%20Practices%20-%20Tully%20Foote.pdf),
 * [ROS Design Patterns, C++ APIs, and Best Practices: Jonathan Bohren, Laboratory for Computational Sensing and Robotics, The John Hopkins University](https://courses.cs.washington.edu/courses/cse466/11au/calendar/ros_cc_2_patterns.pdf),
