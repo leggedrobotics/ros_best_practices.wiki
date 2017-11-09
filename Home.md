@@ -270,6 +270,16 @@ In general (preferred), organize the parameters in YAML-files and load them via 
  		</node>
 	</launch>
 
+Moreover, you can decide to always load a set of default parameters, again using the `rosparam`-tag, and then allow the user of the launch file to overlay/overwrite these default settings.
+An example is provided by [ros_package_template_overlying_params.launch](https://github.com/ethz-asl/ros_best_practices/blob/master/ros_package_template/launch/ros_package_template_overlying_params.launch).
+The user of this launch file can then do something like
+
+	<launch>
+ 		<include file="$(find ros_package_template)/launch/ros_package_template_overlying_params.launch">
+			<arg name="overlying_param_file"  value="$(find my_package)/config/robots/custom_params.yaml" />
+ 		</include>
+	</launch>
+
 Do not use command line parameters but the ROS parameter server. For parameters that are likely to change at runtime, use [dynamic_reconfigure](http://wiki.ros.org/dynamic_reconfigure).
 
 References:
