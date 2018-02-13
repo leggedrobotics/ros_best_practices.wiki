@@ -423,6 +423,7 @@ References:
 * [ROS Tutorial](http://wiki.ros.org/cv_bridge/Tutorials/UsingCvBridgeToConvertBetweenROSImagesAndOpenCVImages)
 * [cv_bridge Documentation](http://docs.ros.org/indigo/api/cv_bridge/html/c++/classcv__bridge_1_1CvImage.html)
 
+
 ## Catkin Build Flags
 
 These are some useful CMake flags for catkin. To use them with [catkin_tools](http://catkin-tools.readthedocs.io/en/latest/verbs/catkin_config.html), add them as arguments with
@@ -451,5 +452,9 @@ Useful catkin build flags:
 
 		-G"Eclipse CDT4 - Unix Makefiles" -D__GXX_EXPERIMENTAL_CXX0X__=1 -D__cplusplus=201103L
 
+## Another tools
+
+### Toolsuite for running ROS environments directly from python code
+https://discourse.ros.org/t/rosimport-python-is-dynamic/3156
 
 [ROS]: http://www.ros.org
