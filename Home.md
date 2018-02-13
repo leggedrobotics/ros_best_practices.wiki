@@ -452,9 +452,5 @@ Useful catkin build flags:
 
 		-G"Eclipse CDT4 - Unix Makefiles" -D__GXX_EXPERIMENTAL_CXX0X__=1 -D__cplusplus=201103L
 
-## Another tools
-
-### Toolsuite for running ROS environments directly from python code
-https://discourse.ros.org/t/rosimport-python-is-dynamic/3156
 
 [ROS]: http://www.ros.org
