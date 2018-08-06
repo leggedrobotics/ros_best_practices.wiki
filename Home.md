@@ -21,6 +21,8 @@ In parts, the document describes opinionated best practices established within t
 **Author: Péter Fankhauser, pfankhauser@anybotics.com<br />
 Affiliation: [ANYbotics](https://www.anybotics.com/)**
 
+[This work is conducted as part of ANYmal Research, a community to advance legged robotics.](https://www.anymal-research.org/)
+
 ## TODO
 
 * http://robotics.stackexchange.com/questions/3110/ros-best-practices
@@ -31,7 +33,7 @@ Research other products out there already: [http://www.ros.org/browse/list.php](
 
 ## Coding Guidelines
 
-Refer to the [ROS C++ Style Guide](http://wiki.ros.org/CppStyleGuide). At the Autonomous Systems Lab we use the [Google style-guide](https://github.com/ethz-asl/programming_guidelines/wiki/Cpp-Coding-Style-Guidelines).
+Refer to the [ROS C++ Style Guide](http://wiki.ros.org/CppStyleGuide). At the Robotic Systems Lab and ANYbotics we use an adapted version of the [Google style-guide](https://github.com/leggedrobotics/styleguide).
 
 ## Units and Coordinate Conventions
 
