@@ -16,10 +16,10 @@ Other References:
 * [ROS Design Patterns, C++ APIs, and Best Practices: Jonathan Bohren, Laboratory for Computational Sensing and Robotics, The John Hopkins University](https://courses.cs.washington.edu/courses/cse466/11au/calendar/ros_cc_2_patterns.pdf),
 * [ROS Answers](http://answers.ros.org/questions/scope:all/sort:activity-desc/tags:best_practices/).
 
-In parts, the document describes opinionated best practices established within the Legged Robotics Group from the Autonomous Systems Lab, ETH Zurich.
+In parts, the document describes opinionated best practices established within the Robotic Systems Lab and Autonomous Systems Lab, ETH Zurich and ANYbotics.
 
-**Author: Péter Fankhauser, pfankhauser@ethz.ch<br />
-Affiliation: Autonomous Systems Lab, ETH Zurich**
+**Author: Péter Fankhauser, pfankhauser@anybotics.com<br />
+Affiliation: [ANYbotics](https://www.anybotics.com/)**
 
 ## TODO
 
