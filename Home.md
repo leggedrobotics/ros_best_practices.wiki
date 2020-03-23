@@ -1,6 +1,4 @@
-# ROS1 Best Practices
-
-*Note: These practices were developed for ROS1, but mostly apply for ROS2 as well.*
+# ROS Best Practices
 
 This is a loose collection of best practices, conventions, and tricks for using the Robot Operating System ([ROS]). It builds up on the official ROS documentation and other resources and is meant as summary and overview.
 
