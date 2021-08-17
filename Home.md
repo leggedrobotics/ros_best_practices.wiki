@@ -296,7 +296,7 @@ Encourages standalone libraries with no ROS dependencies. Don’t put ROS depend
 
 If you can develop a ROS independent library and release a parallel ROS wrapper
 
-http://courses.csail.mit.edu/6.141/spring2012/pub/lectures/Lec06-ROS.pdf
+https://web.archive.org/web/20200331162114/courses.csail.mit.edu/6.141/spring2012/pub/lectures/Lec06-ROS.pdf
 
 Refer to [Using Third-Party Libraries](http://wiki.ros.org/UsingThirdPartyLibraries).
 
