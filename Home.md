@@ -338,8 +338,36 @@ Refer to [Roslaunch tips for large projects](http://wiki.ros.org/roslaunch/Tutor
 - Provide introspection/debug topics.
 
 ## Debugging
+Debugging through VS Code ROS debugger.
+Install ROS [extension](https://marketplace.visualstudio.com/items?itemName=ms-iot.vscode-ros)
 
-TODO.
+In a VS Code workspace there is a directory named `.vscode`.
+You need to create a file `launch.json` there, with the following content:
+```
+{
+"configurations": [
+       {
+           "name": "ROS: Attach",
+           "type": "ros",
+           "request": "attach"
+       },
+       {
+           "name": "ROS: Attach to Python",
+           "type": "ros",
+           "request": "attach",
+           "runtime": "Python"
+       }
+   ] 
+}
+```
+Build the workspace
+`catkin build --cmake-args -DCMAKE_BUILD_TYPE=Debug`
+
+You can launch the ROS nodes from wherever in your PC, either using `rosrun` or `roslaunch`.
+
+Once the ROS nodes are running, navigate to the debug tab on the VS code. 
+Click on the `ROS: Attach` button, choose if you need C++ or Python node to debug and type the ROS node name in order to select it.  
+You will be asked to enter your password.
 
 ## Checking the Number of Subscribers
 
