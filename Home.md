@@ -29,7 +29,7 @@ Affiliation: [ANYbotics](https://www.anybotics.com/)**
 
 ## Before You Begin
 
-Research other products out there already: [http://www.ros.org/browse/list.php](http://www.ros.org/browse/list.php)
+Research other products out there already: [https://index.ros.org/](https://index.ros.org/)
 
 ## Coding Guidelines
 
